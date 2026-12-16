@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>다이소 진행상황</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#C05A28">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="다이소 진행상황">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<style>
+html,body{margin:0;height:100%;background:#F7F2E9;font-family:-apple-system,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:#2B2118}
+#app{position:fixed;inset:0;width:100%;height:100%;border:0;display:none;padding-top:env(safe-area-inset-top);box-sizing:border-box;background:#F7F2E9}
+#setup{display:none;min-height:100%;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}
+.card{background:#FFFDF9;border:1px solid #E6DCC9;border-top:3px solid #C05A28;border-radius:16px;box-shadow:0 10px 30px rgba(92,76,60,.12);padding:28px 24px;width:100%;max-width:380px}
+.card img{width:64px;height:64px;border-radius:14px;display:block;margin-bottom:12px}
+h1{font-size:20px;margin:0 0 6px}
+p{font-size:14px;color:#5C4C3C;margin:0 0 18px;line-height:1.5}
+label{display:block;font-size:13px;font-weight:600;margin:12px 0 6px;color:#5C4C3C}
+input{width:100%;box-sizing:border-box;font-size:16px;padding:12px;border:1px solid #E6DCC9;border-radius:10px;background:#fff}
+button{margin-top:18px;width:100%;font-size:16px;font-weight:700;padding:13px;border:0;border-radius:10px;background:#C05A28;color:#fff;cursor:pointer}
+.err{color:#A83A3A;font-size:13px;margin-top:10px;min-height:1em}
+.hint{font-size:12px;color:#948573;margin-top:14px}
+</style>
+</head>
+<body>
+<div id="setup"><form class="card" id="f" autocomplete="off">
+  <img src="icon-192.png" alt="">
+  <h1>다이소 진행상황</h1>
+  <p>이 기기에서 처음 한 번만 넣습니다. 다음부터는 바로 열립니다.</p>
+  <label for="k">접속 키</label><input id="k" inputmode="text" autocapitalize="off" spellcheck="false" placeholder="12자리">
+  <button type="submit">시작하기</button>
+  <div class="err" id="e"></div>
+  <div class="hint">접속 키는 관리자에게 받으세요. 이름은 앱 안에서 고릅니다.</div>
+</form></div>
+<iframe id="app" title="다이소 진행상황" allow="clipboard-write; fullscreen" allowfullscreen></iframe>
+<script>
+(function(){
+  var EXEC='https://script.google.com/macros/s/AKfycbzqWRpeaiUZ_VpZggJKcbH7xEzwuluR1K6w446lPiGkIOQFiQPHl9xSSWVoHem-lNbN/exec';
+  var NS='daisoLauncher';
+  var q=new URLSearchParams(location.search);
+  if(q.has('reset')){localStorage.removeItem(NS);history.replaceState(null,'',location.pathname);}
+  var s={};try{s=JSON.parse(localStorage.getItem(NS)||'{}')}catch(_){}
+  function open(){
+    var f=document.getElementById('app');
+    f.src=EXEC+'?k='+encodeURIComponent(s.k)+(s.u?'&u='+encodeURIComponent(s.u):'');
+    document.getElementById('setup').style.display='none';f.style.display='block';
+  }
+  if(s.k){open();return;}
+  document.getElementById('setup').style.display='flex';
+  document.getElementById('f').addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var k=document.getElementById('k').value.trim();
+    if(!/^[0-9a-zA-Z]{6,40}$/.test(k)){document.getElementById('e').textContent='접속 키를 확인해 주세요.';return;}
+    s={k:k};localStorage.setItem(NS,JSON.stringify(s));open();
+  });
+})();
+</script>
+</body>
+</html>
